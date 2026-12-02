@@ -21,9 +21,9 @@ export const writeJson = (filename: string, value: unknown): void => {
   );
 };
 
-// Use Sandcastle's Codex default unless the repository configures a model.
+// Allow the repository to override the factory's default model.
 export const codexAgent = () =>
-  sandcastle.codex(process.env.CODEX_MODEL || "gpt-5.4", {
+  sandcastle.codex(process.env.CODEX_MODEL || "gpt-6.2-sol", {
     env: {
       CODEX_API_KEY: required("OPENAI_API_KEY"),
     },

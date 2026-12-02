@@ -1,3 +1,1 @@
-set -e
-npm run typecheck
-npm run test
+sh scripts/pre-commit.sh
