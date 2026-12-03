@@ -600,7 +600,7 @@ const AGENTS: AgentEntry[] = [
               '  "provider": {',
               '    "openai": {',
               '      "options": {',
-              '        "apiKey": "{env:OPENAI_API_KEY}",',
+              '        "apiKey": "{env:ANTHROPIC_API_KEY}",',
               '        "baseURL": "{baseUrl}"',
               "      }",
               "    }",
@@ -826,7 +826,7 @@ const AGENTS: AgentEntry[] = [
           junieConfig(
             "{baseUrl}",
             "OpenAI",
-            "Authorization: Bearer YOUR_OPENAI_API_KEY"
+            "Authorization: Bearer YOUR_ANTHROPIC_API_KEY"
           ),
         ],
         notes: [JUNIE_NOTE, JUNIE_MERGE_NOTE],

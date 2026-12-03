@@ -55,7 +55,7 @@ name: Agent — Explore The Tickets
 #   its prompt next to it in prompt.md.
 #
 # WHAT IT NEEDS
-#   secrets.OPENAI_API_KEY — the agent's auth token.
+#   secrets.DEEPSEEK_API_KEY — the agent's auth token.
 #   secrets.FACTORY_PAT — a fine-grained personal access token on this
 #     repository. Every call this workflow makes to GitHub uses it: listing
 #     the batch, posting the findings, moving the labels, closing duplicates.
@@ -158,15 +158,15 @@ jobs:
         if: steps.batch.outputs.numbers != '[]'
         run: npm ci
 
-      - name: Install Codex
+      - name: Install Pi
         if: steps.batch.outputs.numbers != '[]'
-        run: npm install -g @openai/codex
+        run: npm install -g @mariozechner/pi-coding-agent
 
       - name: Explore
         if: steps.batch.outputs.numbers != '[]'
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          CODEX_MODEL: ${{ vars.CODEX_MODEL }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          PI_MODEL: ${{ vars.PI_MODEL }}
           OUTPUT_DIR: ${{ runner.temp }}
         # The plan comes back as plan.json, shaped and validated by
         # .sandcastle/agent-workflows/explore/plan-schema.ts.
